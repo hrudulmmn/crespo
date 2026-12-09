@@ -6,6 +6,40 @@ from .summary import Summariser
 from . import security
 from . import cli
 
+
+NODE_BUILTINS = {
+    "assert","buffer","child_process","cluster","console","crypto","dns","events",
+    "fs","http","http2","https","module","net","os","path","perf_hooks","process",
+    "querystring","readline","stream","string_decoder","timers","tls","url","util",
+    "v8","vm","worker_threads","zlib",
+}
+JS_EXTS = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}
+
+import posixpath
+
+def _imp_name(im, ext, file_name):
+    im = im.strip().strip("'\"")
+    if ext in JS_EXTS and im.startswith("."):
+        base = posixpath.dirname(Path(file_name).as_posix())
+        resolved = posixpath.normpath(posixpath.join(base, im))
+        return posixpath.splitext(resolved)[0]
+    return _clean_import(im)
+
+def _dep_name(im, ext):
+    """Return external package name, or '' if local/builtin."""
+    im = im.strip().strip("'\"")
+    if not im or im.startswith("."):
+        return ""                        # local import
+    if ext in JS_EXTS:
+        if im.startswith("node:"):
+            return ""
+        if im.startswith("@"):           # keep scope: @rollup/plugin-json
+            parts = im.split("/")
+            return "/".join(parts[:2])
+        name = im.split("/")[0]
+        return "" if name in NODE_BUILTINS else name
+    name = im.split("/")[0].split(".")[0]
+    return "" if is_stdlib(name) else name
 def is_stdlib(module):
     
     return module in sys.stdlib_module_names
@@ -44,10 +78,8 @@ def gen_struct(extracted,reponame):
         if file.get('Fallback'):
             continue
         for dep in file["imports"]:
-            module = _clean_import(dep)
-            if file["ext"]==".py":
-                module = module.split(".")[0]
-            if module and not is_stdlib(module) and module not in pathstem and module not in imports:
+            module = _dep_name(dep, file["ext"])
+            if module and module not in pathstem and module not in imports:
                 imports.append(module)
     
     deps.text = ",".join(imports)
@@ -63,7 +95,7 @@ def gen_struct(extracted,reponame):
                 imp = ET.SubElement(f,"imp")
                 mod =[]
                 for im in file["imports"]:
-                    clean = _clean_import(im)
+                    clean = _imp_name(im, file["ext"], file["file_name"])
                     if clean and clean not in mod:
                         mod.append(clean)
                 imp.text = ",".join(mod)
@@ -116,10 +148,8 @@ def gen_summ(extracted, reponame):
         if file.get('Fallback'):
             continue
         for dep in file["imports"]:
-            module = _clean_import(dep)
-            if file["ext"]==".py":
-                module = module.split(".")[0]
-            if module and not is_stdlib(module) and module not in pathstem and module not in imports:
+            module = _dep_name(dep, file["ext"])
+            if module and module not in pathstem and module not in imports:
                 imports.append(module)
 
     deps.text = ",".join(imports)

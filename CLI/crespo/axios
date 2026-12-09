@@ -1,0 +1,912 @@
+<?xml version='1.0' encoding='utf-8'?>
+<repo n="axios">
+  <meta>
+    <dep>@eslint/js,globals,gulp,minimist,fs-extra,@rollup/plugin-node-resolve,@rollup/plugin-terser,@rollup/plugin-json,@rollup/plugin-babel,@rollup/plugin-commonjs,rollup-plugin-bundle-size,@rollup/plugin-alias,https-proxy-agent,follow-redirects,form-data</dep>
+  </meta>
+  <files>
+    <f p="eslint.config.js" e=".js">
+      <imp>js,globals</imp>
+    </f>
+    <f p="gulpfile.js" e=".js">
+      <imp>gulp,scripts/axios-build-instance,minimist,fs-extra</imp>
+      <fn n="getContributors" p="(user,repo,maxCount=1)" />
+    </f>
+    <f p="index.d.cts" e=".cts">
+      <cls n="AxiosHeaders">
+        <fn n="constructor" p="(headers?:axios.RawAxiosHeaders|AxiosHeaders|string)" />
+        <fn n="set" p="(headerName?:string,value?:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="set" p="(headers?:axios.RawAxiosHeaders|AxiosHeaders|string,rewrite?:boolean)" />
+        <fn n="set" p="(headers?:Iterable&lt;[string,axios.AxiosHeaderValue]&gt;,rewrite?:boolean)" />
+        <fn n="get" p="(headerName:string,parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="get" p="(headerName:string,parser:RegExp)" />
+        <fn n="get" p="(headerName:string,matcher?:true|AxiosHeaderParser)" />
+        <fn n="has" p="(header:string,matcher?:AxiosHeaderMatcher)" />
+        <fn n="delete" p="(header:string|string[],matcher?:AxiosHeaderMatcher)" />
+        <fn n="clear" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="normalize" p="(format:boolean)" />
+        <fn n="concat" p="(...targets:Array&lt;AxiosHeaders|axios.RawAxiosHeaders|string|undefined|null&gt;)" />
+        <fn n="toJSON" p="(asStrings:true)" />
+        <fn n="toJSON" p="(asStrings?:false)" />
+        <fn n="toJSON" p="(asStrings?:boolean)" />
+        <fn n="from" p="(thing?:AxiosHeaders|axios.RawAxiosHeaders|string)" />
+        <fn n="parseParameters" p="(value:axios.AxiosHeaderValue)" />
+        <fn n="accessor" p="(header:string|string[])" />
+        <fn n="concat" p="(...targets:Array&lt;AxiosHeaders|axios.RawAxiosHeaders|string|undefined|null&gt;)" />
+        <fn n="setContentType" p="(value:ContentType,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentType" p="(parser?:RegExp)" />
+        <fn n="getContentType" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasContentType" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setContentLength" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentLength" p="(parser?:RegExp)" />
+        <fn n="getContentLength" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasContentLength" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAccept" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAccept" p="(parser?:RegExp)" />
+        <fn n="getAccept" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasAccept" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setUserAgent" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getUserAgent" p="(parser?:RegExp)" />
+        <fn n="getUserAgent" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasUserAgent" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setContentEncoding" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentEncoding" p="(parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="getContentEncoding" p="(parser:RegExp)" />
+        <fn n="getContentEncoding" p="(matcher?:true|AxiosHeaderParser)" />
+        <fn n="hasContentEncoding" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAcceptEncoding" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAcceptEncoding" p="(parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="getAcceptEncoding" p="(parser:RegExp)" />
+        <fn n="getAcceptEncoding" p="(matcher?:true|AxiosHeaderParser)" />
+        <fn n="hasAcceptEncoding" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAuthorization" p="(value:axios.AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAuthorization" p="(parser?:RegExp)" />
+        <fn n="getAuthorization" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasAuthorization" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="getSetCookie" p="()" />
+        <fn n="toString" p="()" />
+      </cls>
+      <cls n="AxiosError">
+        <fn n="constructor" p="(message?:string,code?:string,config?:axios.InternalAxiosRequestConfig&lt;D,P&gt;,request?:any,response?:axios.AxiosResponse&lt;T,D,{},P&gt;)" />
+        <fn n="from" p="(error:Error|unknown,code?:string,config?:axios.InternalAxiosRequestConfig&lt;D,P&gt;,request?:any,response?:axios.AxiosResponse&lt;T,D,{},P&gt;,customProps?:object)" />
+      </cls>
+      <cls n="CanceledError">
+        <fn n="constructor" p="(message?:string,config?:axios.InternalAxiosRequestConfig&lt;D,P&gt;,request?:any)" />
+      </cls>
+      <cls n="Axios">
+        <fn n="constructor" p="(config?:axios.AxiosRequestConfig)" />
+        <fn n="getUri" p="(config?:axios.AxiosRequestConfig)" />
+        <fn n="request" p="(config:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="get" p="(url:string,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="delete" p="(url:string,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="head" p="(url:string,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="options" p="(url:string,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="post" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="put" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="patch" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="postForm" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="putForm" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="patchForm" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="query" p="(url:string,data?:D,config?:axios.AxiosRequestConfig&lt;D,P&gt;)" />
+      </cls>
+      <cls n="CancelTokenStatic">
+        <fn n="source" p="()" />
+      </cls>
+      <cls n="CancelToken">
+        <fn n="throwIfRequested" p="()" />
+        <fn n="subscribe" p="(listener:(cancel:Cancel|any)=&gt;void)" />
+        <fn n="unsubscribe" p="(listener:(cancel:Cancel|any)=&gt;void)" />
+        <fn n="toAbortSignal" p="()" />
+      </cls>
+      <cls n="AxiosInterceptorManager">
+        <fn n="eject" p="(id:number)" />
+        <fn n="clear" p="()" />
+      </cls>
+      <cls n="AxiosInstance">
+        <fn n="create" p="(config?:CreateAxiosDefaults)" />
+      </cls>
+      <cls n="GenericFormData">
+        <fn n="append" p="(name:string,value:any,options?:any)" />
+      </cls>
+      <cls n="GenericHTMLFormElement">
+        <fn n="submit" p="()" />
+      </cls>
+      <cls n="AxiosStatic">
+        <fn n="isCancel" p="(value:any)" />
+        <fn n="all" p="(values:Array&lt;T|Promise&lt;T&gt;&gt;)" />
+        <fn n="spread" p="(callback:(...args:T[])=&gt;R)" />
+        <fn n="isAxiosError" p="(payload:any)" />
+        <fn n="toFormData" p="(sourceObj:object,targetFormData?:GenericFormData,options?:FormSerializerOptions)" />
+        <fn n="formToJSON" p="(form:GenericFormData|GenericHTMLFormElement)" />
+        <fn n="getAdapter" p="(adapters:AxiosAdapterConfig|AxiosAdapterConfig[]|undefined,config?:AxiosRequestConfig)" />
+        <fn n="mergeConfig" p="(config1:AxiosRequestConfig&lt;D,P&gt;,config2:AxiosRequestConfig&lt;D,P&gt;)" />
+      </cls>
+      <cls n="FormDataVisitorHelpers" />
+      <cls n="AxiosAdapter" />
+      <cls n="CustomParamsSerializer" />
+      <cls n="AxiosResponseDefault" />
+      <cls n="GenericAbortSignal" />
+      <cls n="AxiosResponseTransformer" />
+      <cls n="RawAxiosHeaders" />
+      <cls n="TransitionalOptions" />
+      <cls n="ParamsSerializerOptions" />
+      <cls n="AxiosProgressEvent" />
+      <cls n="InternalAxiosRequestConfig" />
+      <cls n="HeadersDefaults" />
+      <cls n="AxiosDefaults" />
+      <cls n="CreateAxiosDefaults" />
+      <cls n="CancelTokenSource" />
+      <cls n="SerializerVisitor" />
+      <cls n="Cancel" />
+      <cls n="LookupAddressEntry" />
+      <cls n="FormSerializerOptions" />
+      <cls n="AxiosInterceptorHandler" />
+      <cls n="AxiosProxyConfig" />
+      <cls n="AxiosResponse" />
+      <cls n="CancelStatic" />
+      <cls n="Canceler" />
+      <cls n="AxiosInterceptorOptions" />
+      <cls n="AxiosRequestConfig" />
+      <cls n="AxiosRequestTransformer" />
+      <cls n="AxiosBasicCredentials" />
+      <cls n="ParamEncoder" />
+      <cls n="SerializerOptions" />
+      <cls n="AxiosAdapterConfig" />
+      <cls n="AxiosAdapterName" />
+      <cls n="InternalAxiosError" />
+      <cls n="AddressFamily" />
+      <cls n="AxiosHeaderParameters" />
+      <cls n="LookupAddress" />
+      <cls n="RawAxiosResponseHeaders" />
+      <cls n="RawCommonResponseHeaders" />
+      <cls n="AxiosResponseHeaders" />
+      <cls n="MethodsHeaders" />
+      <cls n="ContentType" />
+      <cls n="AxiosHeaderParser" />
+      <cls n="CommonRequestHeadersList" />
+      <cls n="AxiosHeaderMatcher" />
+      <cls n="CommonResponseHeadersList" />
+      <cls n="AxiosRequestInterceptorUse" />
+      <cls n="CommonResponseHeaderKey" />
+      <cls n="MaxDownloadRate" />
+      <cls n="MaxUploadRate" />
+      <cls n="Milliseconds" />
+      <cls n="AxiosResponseResult" />
+      <cls n="UppercaseMethod" />
+      <cls n="AxiosPromise" />
+      <cls n="ResponseType" />
+      <cls n="Method" />
+      <cls n="responseEncoding" />
+      <cls n="AxiosInterceptorFulfilled" />
+      <cls n="UppercaseResponseEncoding" />
+      <cls n="BrowserProgressEvent" />
+      <cls n="AxiosInterceptorRejected" />
+      <cls n="AxiosRequestHeaders" />
+      <cls n="AxiosHeaderValue" />
+      <cls n="RawAxiosRequestHeaders" />
+      <cls n="RawAxiosRequestConfig" />
+      <cls n="AxiosResponseInterceptorUse" />
+      <enum n="HttpStatusCode" />
+    </f>
+    <f p="index.d.ts" e=".ts">
+      <fn n="getAdapter" p="(adapters:AxiosAdapterConfig|AxiosAdapterConfig[]|undefined,config?:AxiosRequestConfig)" />
+      <fn n="toFormData" p="(sourceObj:object,targetFormData?:GenericFormData,options?:FormSerializerOptions)" />
+      <fn n="formToJSON" p="(form:GenericFormData|GenericHTMLFormElement)" />
+      <fn n="isAxiosError" p="(payload:any)" />
+      <fn n="spread" p="(callback:(...args:T[])=&gt;R)" />
+      <fn n="isCancel" p="(value:any)" />
+      <fn n="all" p="(values:Array&lt;T|Promise&lt;T&gt;&gt;)" />
+      <fn n="mergeConfig" p="(config1:AxiosRequestConfig&lt;D,P&gt;,config2:AxiosRequestConfig&lt;D,P&gt;)" />
+      <fn n="create" p="(config?:CreateAxiosDefaults)" />
+      <cls n="AxiosHeaders">
+        <fn n="constructor" p="(headers?:RawAxiosHeaders|AxiosHeaders|string)" />
+        <fn n="set" p="(headerName?:string,value?:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="set" p="(headers?:RawAxiosHeaders|AxiosHeaders|string,rewrite?:boolean)" />
+        <fn n="set" p="(headers?:Iterable&lt;[string,AxiosHeaderValue]&gt;,rewrite?:boolean)" />
+        <fn n="get" p="(headerName:string,parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="get" p="(headerName:string,parser:RegExp)" />
+        <fn n="get" p="(headerName:string,matcher?:true|AxiosHeaderParser)" />
+        <fn n="has" p="(header:string,matcher?:AxiosHeaderMatcher)" />
+        <fn n="delete" p="(header:string|string[],matcher?:AxiosHeaderMatcher)" />
+        <fn n="clear" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="normalize" p="(format:boolean)" />
+        <fn n="concat" p="(...targets:Array&lt;AxiosHeaders|RawAxiosHeaders|string|undefined|null&gt;)" />
+        <fn n="toJSON" p="(asStrings:true)" />
+        <fn n="toJSON" p="(asStrings?:false)" />
+        <fn n="toJSON" p="(asStrings?:boolean)" />
+        <fn n="from" p="(thing?:AxiosHeaders|RawAxiosHeaders|string)" />
+        <fn n="parseParameters" p="(value:AxiosHeaderValue)" />
+        <fn n="accessor" p="(header:string|string[])" />
+        <fn n="concat" p="(...targets:Array&lt;AxiosHeaders|RawAxiosHeaders|string|undefined|null&gt;)" />
+        <fn n="setContentType" p="(value:ContentType,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentType" p="(parser?:RegExp)" />
+        <fn n="getContentType" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasContentType" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setContentLength" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentLength" p="(parser?:RegExp)" />
+        <fn n="getContentLength" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasContentLength" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAccept" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAccept" p="(parser?:RegExp)" />
+        <fn n="getAccept" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasAccept" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setUserAgent" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getUserAgent" p="(parser?:RegExp)" />
+        <fn n="getUserAgent" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasUserAgent" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setContentEncoding" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getContentEncoding" p="(parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="getContentEncoding" p="(parser:RegExp)" />
+        <fn n="getContentEncoding" p="(matcher?:true|AxiosHeaderParser)" />
+        <fn n="hasContentEncoding" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAcceptEncoding" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAcceptEncoding" p="(parser:typeofAxiosHeaders.parseParameters)" />
+        <fn n="getAcceptEncoding" p="(parser:RegExp)" />
+        <fn n="getAcceptEncoding" p="(matcher?:true|AxiosHeaderParser)" />
+        <fn n="hasAcceptEncoding" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="setAuthorization" p="(value:AxiosHeaderValue,rewrite?:boolean|AxiosHeaderMatcher)" />
+        <fn n="getAuthorization" p="(parser?:RegExp)" />
+        <fn n="getAuthorization" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="hasAuthorization" p="(matcher?:AxiosHeaderMatcher)" />
+        <fn n="getSetCookie" p="()" />
+        <fn n="toString" p="()" />
+      </cls>
+      <cls n="AxiosError">
+        <fn n="constructor" p="(message?:string,code?:string,config?:InternalAxiosRequestConfig&lt;D,P&gt;,request?:any,response?:AxiosResponse&lt;T,D,{},P&gt;)" />
+        <fn n="from" p="(error:Error|unknown,code?:string,config?:InternalAxiosRequestConfig&lt;D,P&gt;,request?:any,response?:AxiosResponse&lt;T,D,{},P&gt;,customProps?:object)" />
+      </cls>
+      <cls n="CanceledError">
+        <fn n="constructor" p="(message?:string,config?:InternalAxiosRequestConfig&lt;D,P&gt;,request?:any)" />
+      </cls>
+      <cls n="CancelTokenStatic">
+        <fn n="source" p="()" />
+      </cls>
+      <cls n="CancelToken">
+        <fn n="throwIfRequested" p="()" />
+        <fn n="subscribe" p="(listener:(cancel:Cancel|any)=&gt;void)" />
+        <fn n="unsubscribe" p="(listener:(cancel:Cancel|any)=&gt;void)" />
+        <fn n="toAbortSignal" p="()" />
+      </cls>
+      <cls n="AxiosInterceptorManager">
+        <fn n="eject" p="(id:number)" />
+        <fn n="clear" p="()" />
+      </cls>
+      <cls n="Axios">
+        <fn n="constructor" p="(config?:AxiosRequestConfig)" />
+        <fn n="getUri" p="(config?:AxiosRequestConfig)" />
+        <fn n="request" p="(config:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="get" p="(url:string,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="delete" p="(url:string,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="head" p="(url:string,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="options" p="(url:string,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="post" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="put" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="patch" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="postForm" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="putForm" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="patchForm" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+        <fn n="query" p="(url:string,data?:D,config?:AxiosRequestConfig&lt;D,P&gt;)" />
+      </cls>
+      <cls n="AxiosInstance">
+        <fn n="create" p="(config?:CreateAxiosDefaults)" />
+      </cls>
+      <cls n="GenericFormData">
+        <fn n="append" p="(name:string,value:any,options?:any)" />
+      </cls>
+      <cls n="GenericHTMLFormElement">
+        <fn n="submit" p="()" />
+      </cls>
+      <cls n="HeadersDefaults" />
+      <cls n="FormDataVisitorHelpers" />
+      <cls n="LookupAddressEntry" />
+      <cls n="CancelStatic" />
+      <cls n="GenericAbortSignal" />
+      <cls n="CustomParamsSerializer" />
+      <cls n="Canceler" />
+      <cls n="AxiosInterceptorOptions" />
+      <cls n="AxiosAdapter" />
+      <cls n="TransitionalOptions" />
+      <cls n="ParamsSerializerOptions" />
+      <cls n="AxiosProgressEvent" />
+      <cls n="InternalAxiosRequestConfig" />
+      <cls n="AxiosDefaults" />
+      <cls n="CreateAxiosDefaults" />
+      <cls n="SerializerVisitor" />
+      <cls n="AxiosBasicCredentials" />
+      <cls n="AxiosRequestTransformer" />
+      <cls n="AxiosRequestConfig" />
+      <cls n="SerializerOptions" />
+      <cls n="AxiosResponseDefault" />
+      <cls n="AxiosStatic" />
+      <cls n="RawAxiosHeaders" />
+      <cls n="FormSerializerOptions" />
+      <cls n="AxiosProxyConfig" />
+      <cls n="ParamEncoder" />
+      <cls n="AxiosResponse" />
+      <cls n="Cancel" />
+      <cls n="CancelTokenSource" />
+      <cls n="AxiosInterceptorHandler" />
+      <cls n="AxiosResponseTransformer" />
+      <cls n="AddressFamily" />
+      <cls n="AxiosAdapterConfig" />
+      <cls n="UppercaseMethod" />
+      <cls n="AxiosRequestHeaders" />
+      <cls n="AxiosResponseHeaders" />
+      <cls n="ContentType" />
+      <cls n="RawAxiosRequestConfig" />
+      <cls n="RawAxiosResponseHeaders" />
+      <cls n="ResponseType" />
+      <cls n="Method" />
+      <cls n="CommonResponseHeaderKey" />
+      <cls n="StringLiteralsOrString" />
+      <cls n="AxiosHeaderMatcher" />
+      <cls n="MethodsHeaders" />
+      <cls n="AxiosHeaderParameters" />
+      <cls n="AxiosHeaderValue" />
+      <cls n="AxiosHeaderParser" />
+      <cls n="AxiosResponseInterceptorUse" />
+      <cls n="responseEncoding" />
+      <cls n="UppercaseResponseEncoding" />
+      <cls n="AxiosPromise" />
+      <cls n="CommonRequestHeadersList" />
+      <cls n="AxiosResponseResult" />
+      <cls n="LookupAddress" />
+      <cls n="AxiosAdapterName" />
+      <cls n="RawAxiosRequestHeaders" />
+      <cls n="Milliseconds" />
+      <cls n="BrowserProgressEvent" />
+      <cls n="MaxDownloadRate" />
+      <cls n="MaxUploadRate" />
+      <cls n="AxiosInterceptorRejected" />
+      <cls n="RawCommonResponseHeaders" />
+      <cls n="AxiosInterceptorFulfilled" />
+      <cls n="CommonResponseHeadersList" />
+      <cls n="AxiosRequestInterceptorUse" />
+      <enum n="HttpStatusCode" />
+    </f>
+    <f p="index.js" e=".js">
+      <imp>lib/axios</imp>
+    </f>
+    <f p="rollup.config.js" e=".js">
+      <imp>plugin-node-resolve,plugin-terser,plugin-json,plugin-babel,plugin-commonjs,rollup-plugin-bundle-size,plugin-alias,path,module,package</imp>
+      <fn n="buildConfig" p="({es5,browser=true,minifiedVersion=true,alias,...config})" />
+      <fn n="nodeCjsExternal" p="(id)" />
+    </f>
+    <f p="webpack.config.js" e=".js">
+      <fn n="generateConfig" p="(name)" />
+    </f>
+    <f p="lib\axios.js" e=".js">
+      <imp>lib/core/AxiosError,lib/utils,lib/core/mergeConfig,lib/defaults/index,lib/core/Axios,lib/helpers/bind,lib/helpers/formDataToJSON,lib/cancel/CanceledError,lib/cancel/CancelToken,lib/cancel/isCancel,lib/env/data,lib/core/AxiosHeaders,lib/helpers/HttpStatusCode,lib/helpers/isAxiosError,lib/helpers/toFormData,lib/adapters/adapters,lib/helpers/spread</imp>
+      <fn n="createInstance" p="(defaultConfig)" />
+      <cls n="axios">
+        <fn n="all" p="(promises)" />
+        <fn n="formToJSON" p="(thing)" />
+      </cls>
+    </f>
+    <f p="lib\utils.js" e=".js">
+      <imp>lib/helpers/bind</imp>
+      <fn n="isUnsafeObjectKey" p="(prop)" />
+      <fn n="isPrototypeBoundary" p="(obj,prototype,source)" />
+      <fn n="isSafeAndFullyMutable" p="(obj)" />
+      <fn n="hasOwnInPrototypeChain" p="(thing,prop)" />
+      <fn n="getSafeProp" p="(obj,prop)" />
+      <fn n="toSafeFlatObject" p="(thing)" />
+      <fn n="kindOfTest" p="(type)" />
+      <fn n="typeOfTest" p="(type)" />
+      <fn n="isBuffer" p="(val)" />
+      <fn n="isArrayBufferView" p="(val)" />
+      <fn n="isObject" p="(thing)" />
+      <fn n="isBoolean" p="(thing)" />
+      <fn n="isPlainObject" p="(val)" />
+      <fn n="isEmptyObject" p="(val)" />
+      <fn n="isReactNativeBlob" p="(value)" />
+      <fn n="isReactNative" p="(formData)" />
+      <fn n="isStream" p="(val)" />
+      <fn n="getGlobal" p="()" />
+      <fn n="isFormData" p="(thing)" />
+      <fn n="trim" p="(str)" />
+      <fn n="forEach" p="(obj,fn,{allOwnKeys=false}={})" />
+      <fn n="findKey" p="(obj,key)" />
+      <fn n="isContextDefined" p="(context)" />
+      <fn n="merge" p="(...objs)" />
+      <fn n="extend" p="(a,b,thisArg,{allOwnKeys}={})" />
+      <fn n="stripBOM" p="(content)" />
+      <fn n="inherits" p="(constructor,superConstructor,props,descriptors)" />
+      <fn n="toFlatObject" p="(sourceObj,destObj,filter,propFilter)" />
+      <fn n="endsWith" p="(str,searchString,position)" />
+      <fn n="toArray" p="(thing)" />
+      <fn n="forEachEntry" p="(obj,fn)" />
+      <fn n="matchAll" p="(regExp,str)" />
+      <fn n="toCamelCase" p="(str)" />
+      <fn n="reduceDescriptors" p="(obj,reducer)" />
+      <fn n="freezeMethods" p="(obj)" />
+      <fn n="toObjectSet" p="(arrayOrString,delimiter)" />
+      <fn n="noop" p="()" />
+      <fn n="toFiniteNumber" p="(value,defaultValue)" />
+      <fn n="isSpecCompliantForm" p="(thing)" />
+      <fn n="toJSONObject" p="(obj)" />
+      <fn n="isThenable" p="(thing)" />
+      <fn n="isIterable" p="(thing)" />
+      <fn n="isSafeIterable" p="(thing)" />
+    </f>
+    <f p="lib\adapters\adapters.js" e=".js">
+      <imp>lib/utils,lib/adapters/xhr,lib/adapters/fetch,lib/adapters/http,lib/core/AxiosError</imp>
+      <fn n="renderReason" p="(reason)" />
+      <fn n="isResolvedHandle" p="(adapter)" />
+      <fn n="getAdapter" p="(adapters,config)" />
+      <fn n="isBuiltinAdapter" p="(adapter)" />
+    </f>
+    <f p="lib\adapters\fetch.js" e=".js">
+      <imp>lib/env/data,lib/platform/index,lib/helpers/trackStream,lib/core/AxiosError,lib/utils,lib/helpers/composeSignals,lib/core/createMultipartBody,lib/core/AxiosHeaders,lib/helpers/progressEventReducer,lib/helpers/resolveConfig,lib/core/settle,lib/helpers/estimateDataURLDecodedBytes,lib/helpers/sanitizeHeaderValue</imp>
+      <fn n="encodeUTF8" p="(str)" />
+      <fn n="decodeURIComponentSafe" p="(value)" />
+      <fn n="test" p="(fn,...args)" />
+      <fn n="ignoreRejection" p="(result)" />
+      <fn n="cancelProbeBody" p="(body)" />
+      <fn n="maybeWithAuthCredentials" p="(url)" />
+      <fn n="factory" p="(env)" />
+      <fn n="duplex" p="()" />
+      <fn n="createAdapter" p="(env)" />
+      <fn n="isFetchAdapter" p="(adapter)" />
+      <fn n="getFetch" p="(config)" />
+    </f>
+    <f p="lib\adapters\http.js" e=".js">
+      <imp>http,https,http2,lib/core/setFormDataHeaders,lib/helpers/AxiosTransformStream,lib/helpers/ZlibHeaderTransformStream,lib/helpers/Http2Sessions,lib/helpers/estimateDataURLDecodedBytes,lib/core/buildFullPath,https-proxy-agent,zlib,lib/helpers/fromDataURI,lib/core/AxiosHeaders,lib/helpers/callbackify,lib/helpers/bind,lib/utils,lib/core/settle,lib/cancel/CanceledError,lib/env/data,lib/platform/index,stream,events,lib/helpers/readBlob,follow-redirects,path,lib/core/AxiosError,lib/helpers/proxyFromEnv,lib/helpers/buildURL,util,lib/defaults/transitional,lib/helpers/formDataToStream,lib/helpers/shouldBypassProxy,lib/helpers/sanitizeHeaderValue,lib/helpers/progressEventReducer</imp>
+      <fn n="handleSocketError" p="(err)" />
+      <fn n="isNodeNativeEnvProxySupported" p="(nodeVersion=process.versions&amp;&amp;process.versions.node)" />
+      <fn n="isNodeEnvProxyEnabled" p="(agent,nodeVersion=process.versions&amp;&amp;process.versions.node)" />
+      <fn n="getProxyEnvAgent" p="(options,configHttpAgent,configHttpsAgent)" />
+      <fn n="getDirectAgent" p="(configuredAgent,transport)" />
+      <fn n="isNonFileSocketPath" p="(socketPath)" />
+      <fn n="normalizeSocketPath" p="(socketPath)" />
+      <fn n="getConnectSocketPath" p="(socketPath)" />
+      <fn n="setDirectAgent" p="(options,configHttpAgent,configHttpsAgent)" />
+      <fn n="getTunnelingAgent" p="(agentOptions,userHttpsAgent)" />
+      <fn n="supportedProtocols" p="(protocol)" />
+      <fn n="decodeURIComponentSafe" p="(value)" />
+      <fn n="flushOnFinish" p="(stream,[throttled,flush])" />
+      <fn n="setRedirectDefaults" p="(options)" />
+      <fn n="dispatchBeforeRedirect" p="(options,responseDetails,requestDetails)" />
+      <fn n="stripMatchingHeaders" p="(headers,sensitiveSet)" />
+      <fn n="isSameOriginRedirect" p="(redirectOptions,requestDetails)" />
+      <fn n="setProxy" p="(options,configProxy,location,isRedirect,configHttpsAgent,configHttpAgent,allowEnvProxy=true)" />
+      <fn n="wrapAsync" p="(asyncExecutor)" />
+      <fn n="resolveFamily" p="({address,family})" />
+      <fn n="buildAddressEntry" p="(address,family)" />
+      <fn n="normalizeLookup" p="(lookup)" />
+      <fn n="request" p="(options,cb)" />
+      <fn n="abort" p="(reason)" />
+      <fn n="clearConnectPhaseTimer" p="()" />
+      <fn n="createTimeoutError" p="(configTimeout=own('timeout'))" />
+      <fn n="enforceMaxContentLength" p="()" />
+      <fn n="transform" p="(chunk,_enc,cb)" />
+    </f>
+    <f p="lib\adapters\xhr.js" e=".js">
+      <imp>lib/helpers/progressEventReducer,lib/utils,lib/core/settle,lib/core/AxiosError,lib/cancel/CanceledError,lib/defaults/transitional,lib/helpers/normalizeURLForProtocolCheck,lib/helpers/parseProtocol,lib/platform/index,lib/core/AxiosHeaders,lib/helpers/cookies,lib/helpers/sanitizeHeaderValue,lib/helpers/resolveConfig</imp>
+      <fn n="done" p="()" />
+      <fn n="onloadend" p="(event)" />
+    </f>
+    <f p="lib\cancel\CanceledError.js" e=".js">
+      <imp>lib/core/AxiosError</imp>
+      <cls n="CanceledError">
+        <fn n="constructor" p="(message,config,request)" />
+      </cls>
+    </f>
+    <f p="lib\cancel\CancelToken.js" e=".js">
+      <imp>lib/cancel/CanceledError</imp>
+      <cls n="CancelToken">
+        <fn n="constructor" p="(executor)" />
+        <fn n="throwIfRequested" p="()" />
+        <fn n="subscribe" p="(listener)" />
+        <fn n="unsubscribe" p="(listener)" />
+        <fn n="toAbortSignal" p="()" />
+        <fn n="source" p="()" />
+      </cls>
+    </f>
+    <f p="lib\cancel\isCancel.js" e=".js">
+      <fn n="isCancel" p="(value)" />
+    </f>
+    <f p="lib\core\assertParamsAcyclic.js" e=".js">
+      <imp>lib/utils,lib/core/AxiosError</imp>
+      <fn n="assertParamsAcyclic" p="(params)" />
+    </f>
+    <f p="lib\core\assertValidRequestUrl.js" e=".js">
+      <imp>lib/core/AxiosError,lib/utils,lib/adapters/adapters</imp>
+      <fn n="assertValidRequestUrl" p="(config,resolveAdapter)" />
+    </f>
+    <f p="lib\core\Axios.js" e=".js">
+      <imp>lib/utils,lib/helpers/buildURL,lib/core/dispatchRequest,lib/core/InterceptorManager,lib/core/assertValidRequestUrl,lib/adapters/adapters,lib/defaults/index,lib/core/mergeConfig,lib/core/buildFullPath,lib/core/methodList,lib/helpers/validator,lib/core/AxiosHeaders,lib/core/AxiosError,lib/defaults/transitional</imp>
+      <fn n="isHeadersBucket" p="(value)" />
+      <fn n="generateHTTPMethod" p="(isForm)" />
+      <cls n="Axios">
+        <fn n="constructor" p="(instanceConfig)" />
+        <fn n="request" p="(configOrUrl,config)" />
+        <fn n="_request" p="(configOrUrl,config)" />
+        <fn n="getUri" p="(config)" />
+      </cls>
+    </f>
+    <f p="lib\core\AxiosError.js" e=".js">
+      <imp>lib/utils,lib/core/AxiosHeaders</imp>
+      <fn n="hasOwnOrPrototypeToJSON" p="(source)" />
+      <fn n="redactConfig" p="(config,redactKeys)" />
+      <fn n="stringifySafely" p="(value)" />
+      <fn n="aggregateErrorMessage" p="(error)" />
+      <fn n="getCauseStackIndex" p="(error,stack)" />
+      <fn n="appendCauseStack" p="(target,source)" />
+      <cls n="AxiosError">
+        <fn n="from" p="(error,code,config,request,response,customProps)" />
+        <fn n="constructor" p="(message,code,config,request,response)" />
+        <fn n="toJSON" p="()" />
+      </cls>
+    </f>
+    <f p="lib\core\AxiosHeaders.js" e=".js">
+      <imp>lib/utils,lib/helpers/parseHeaders,lib/helpers/sanitizeHeaderValue</imp>
+      <fn n="normalizeHeader" p="(header)" />
+      <fn n="normalizeValue" p="(value)" />
+      <fn n="parseTokens" p="(str)" />
+      <fn n="trimOWS" p="(value)" />
+      <fn n="decodeQuotedString" p="(value)" />
+      <fn n="parseParameters" p="(value)" />
+      <fn n="parseParameter" p="(end)" />
+      <fn n="isValidHeaderName" p="(str)" />
+      <fn n="headerSlot" p="(name)" />
+      <fn n="matchHeaderValue" p="(context,value,header,filter,isHeaderNameFilter)" />
+      <fn n="formatHeader" p="(header)" />
+      <fn n="buildAccessors" p="(obj,header)" />
+      <fn n="set" p="(headerValue)" />
+      <cls n="AxiosHeaders">
+        <fn n="constructor" p="(headers)" />
+        <fn n="set" p="(header,valueOrRewrite,rewrite)" />
+        <fn n="setHeader" p="(_value,_header,_rewrite)" />
+        <fn n="get" p="(header,parser)" />
+        <fn n="has" p="(header,matcher)" />
+        <fn n="delete" p="(header,matcher)" />
+        <fn n="deleteHeader" p="(_header)" />
+        <fn n="clear" p="(matcher)" />
+        <fn n="normalize" p="(format)" />
+        <fn n="concat" p="(...targets)" />
+        <fn n="toJSON" p="(asStrings)" />
+        <fn n="toString" p="()" />
+        <fn n="getSetCookie" p="()" />
+        <fn n="from" p="(thing)" />
+        <fn n="parseParameters" p="(value)" />
+        <fn n="concat" p="(first,...targets)" />
+        <fn n="accessor" p="(header)" />
+        <fn n="defineAccessor" p="(_header)" />
+      </cls>
+    </f>
+    <f p="lib\core\buildFullPath.js" e=".js">
+      <imp>lib/core/AxiosError,lib/helpers/combineURLs,lib/helpers/normalizeURLForProtocolCheck,lib/helpers/isAbsoluteURL</imp>
+      <fn n="redactFragment" p="(fragment)" />
+      <fn n="redactSensitiveURLParts" p="(url)" />
+      <fn n="assertValidHttpProtocolURL" p="(url,config)" />
+      <fn n="buildFullPath" p="(baseURL,requestedURL,allowAbsoluteUrls,config)" />
+    </f>
+    <f p="lib\core\createMultipartBody.js" e=".js">
+      <imp>lib/utils,lib/platform/index,lib/helpers/formDataToBlob,lib/core/AxiosError</imp>
+      <fn n="createMultipartBody" p="(form,Blob,limit,limitError,boundary)" />
+    </f>
+    <f p="lib\core\dispatchRequest.js" e=".js">
+      <imp>lib/core/transformData,lib/cancel/CanceledError,lib/defaults/index,lib/cancel/isCancel,lib/core/AxiosHeaders,lib/adapters/adapters,lib/utils,lib/core/assertValidRequestUrl</imp>
+      <fn n="throwIfCancellationRequested" p="(config)" />
+      <fn n="resolveClock" p="()" />
+      <fn n="elapsedSince" p="(now,start)" />
+      <fn n="dispatchRequest" p="(_config)" />
+    </f>
+    <f p="lib\core\InterceptorManager.js" e=".js">
+      <imp>lib/utils</imp>
+      <fn n="countHandlers" p="(handlers)" />
+      <fn n="trimHandlers" p="(handlers)" />
+      <fn n="normalizeHandlerId" p="(id)" />
+      <fn n="syncHandlerEntries" p="(manager,internals)" />
+      <cls n="InterceptorManager">
+        <fn n="constructor" p="()" />
+        <fn n="use" p="(fulfilled,rejected,options)" />
+        <fn n="eject" p="(id)" />
+        <fn n="clear" p="()" />
+        <fn n="forEach" p="(fn)" />
+      </cls>
+    </f>
+    <f p="lib\core\mergeConfig.js" e=".js">
+      <imp>lib/utils,lib/core/assertParamsAcyclic,lib/core/AxiosHeaders</imp>
+      <fn n="headersToObject" p="(thing)" />
+      <fn n="ownEnumerableKeys" p="(thing)" />
+      <fn n="mergeParams" p="(a,b)" />
+      <fn n="copy" p="(target,source)" />
+      <fn n="getMergedValue" p="(target,source,prop,caseless)" />
+      <fn n="mergeDeepProperties" p="(a,b,prop,caseless)" />
+      <fn n="valueFromConfig2" p="(a,b)" />
+      <fn n="defaultToConfig2" p="(a,b)" />
+      <fn n="getMergedTransitionalOption" p="(config1,config2,prop)" />
+      <fn n="mergeDirectKeys" p="(a,b,prop,config1,config2)" />
+      <fn n="mergeHeaders" p="(a,b,prop)" />
+      <fn n="mergeConfig" p="(config1,config2)" />
+    </f>
+    <f p="lib\core\methodList.js" e=".js" />
+    <f p="lib\core\setFormDataHeaders.js" e=".js">
+      <fn n="setFormDataHeaders" p="(headers,formHeaders,policy)" />
+    </f>
+    <f p="lib\core\settle.js" e=".js">
+      <imp>lib/core/AxiosError</imp>
+      <fn n="settle" p="(resolve,reject,response)" />
+    </f>
+    <f p="lib\core\transformData.js" e=".js">
+      <imp>lib/utils,lib/defaults/index,lib/core/AxiosHeaders</imp>
+      <fn n="transformData" p="(fns,response)" />
+    </f>
+    <f p="lib\defaults\index.js" e=".js">
+      <imp>lib/utils,lib/helpers/toFormData,lib/defaults/transitional,lib/core/AxiosError,lib/helpers/toURLEncodedForm,lib/platform/index,lib/helpers/formDataToJSON,lib/core/methodList</imp>
+      <fn n="own" p="(obj,key)" />
+      <fn n="stringifySafely" p="(rawValue,parser,encoder)" />
+      <fn n="validateStatus" p="(status)" />
+    </f>
+    <f p="lib\defaults\transitional.js" e=".js" />
+    <f p="lib\env\data.js" e=".js" />
+    <f p="lib\env\classes\FormData.js" e=".js">
+      <imp>form-data</imp>
+    </f>
+    <f p="lib\helpers\AxiosTransformStream.js" e=".js">
+      <imp>stream,lib/utils</imp>
+      <cls n="AxiosTransformStream">
+        <fn n="constructor" p="(options)" />
+        <fn n="_read" p="(size)" />
+        <fn n="_transform" p="(chunk,encoding,callback)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\AxiosURLSearchParams.js" e=".js">
+      <imp>lib/helpers/toFormData</imp>
+      <fn n="encode" p="(str)" />
+      <fn n="AxiosURLSearchParams" p="(params,options)" />
+      <cls n="prototype">
+        <fn n="append" p="(name,value)" />
+        <fn n="toString" p="(encoder)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\bind.js" e=".js">
+      <fn n="bind" p="(fn,thisArg)" />
+    </f>
+    <f p="lib\helpers\buildURL.js" e=".js">
+      <imp>lib/utils,lib/helpers/AxiosURLSearchParams</imp>
+      <fn n="encode" p="(val)" />
+      <fn n="buildURL" p="(url,params,options)" />
+    </f>
+    <f p="lib\helpers\callbackify.js" e=".js">
+      <imp>lib/utils</imp>
+      <fn n="callbackify" p="(fn,reducer)" />
+    </f>
+    <f p="lib\helpers\combineURLs.js" e=".js">
+      <fn n="combineURLs" p="(baseURL,relativeURL)" />
+    </f>
+    <f p="lib\helpers\composeSignals.js" e=".js">
+      <imp>lib/cancel/CanceledError,lib/utils,lib/core/AxiosError</imp>
+      <fn n="composeSignals" p="(signals,timeout)" />
+    </f>
+    <f p="lib\helpers\cookies.js" e=".js">
+      <imp>lib/utils,lib/platform/index</imp>
+      <fn n="decodeCookieValue" p="(value)" />
+      <fn n="write" p="(name,value,expires,path,domain,secure,sameSite)" />
+      <fn n="read" p="(name)" />
+      <fn n="readAsync" p="(name)" />
+      <fn n="remove" p="(name)" />
+      <fn n="write" p="()" />
+      <fn n="read" p="()" />
+      <fn n="readAsync" p="()" />
+      <fn n="remove" p="()" />
+    </f>
+    <f p="lib\helpers\deprecatedMethod.js" e=".js">
+      <fn n="deprecatedMethod" p="(method,instead,docs)" />
+    </f>
+    <f p="lib\helpers\estimateDataURLDecodedBytes.js" e=".js">
+      <fn n="isHexDigit" p="(charCode)" />
+      <fn n="isPercentEncodedByte" p="(str,i,len)" />
+      <fn n="hexValue" p="(charCode)" />
+      <fn n="isBase64Char" p="(charCode)" />
+      <fn n="isBase64Whitespace" p="(charCode)" />
+      <fn n="base64Bytes" p="(significant)" />
+      <fn n="estimateBase64BufferAllocation" p="(body)" />
+      <fn n="estimatePercentDecodedBase64BufferAllocation" p="(body)" />
+      <fn n="estimatePercentDecodedBase64Bytes" p="(body)" />
+      <fn n="estimateDataURLBytes" p="(url,estimateBase64,base64Pattern)" />
+      <fn n="estimateDataURLDecodedBytes" p="(url)" />
+      <fn n="estimateDataURLBufferAllocation" p="(url)" />
+    </f>
+    <f p="lib\helpers\formDataToBlob.js" e=".js">
+      <imp>lib/utils</imp>
+      <fn n="normalizeLines" p="(value)" />
+      <fn n="escapeName" p="(value)" />
+      <fn n="stringBytes" p="(value,normalize)" />
+      <fn n="formDataToBlob" p="(form,Blob,limit,limitError,boundary)" />
+      <cls n="FormDataError">
+        <fn n="constructor" p="(message,reason)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\formDataToJSON.js" e=".js">
+      <imp>lib/utils,lib/helpers/toFormData,lib/core/AxiosError</imp>
+      <fn n="throwIfDepthExceeded" p="(index)" />
+      <fn n="parsePropPath" p="(name)" />
+      <fn n="arrayToObject" p="(arr)" />
+      <fn n="normalizeArray" p="(value)" />
+      <fn n="normalizeArrays" p="(obj)" />
+      <fn n="formDataToJSON" p="(formData)" />
+      <fn n="buildPath" p="(path,value,target,index)" />
+    </f>
+    <f p="lib\helpers\formDataToStream.js" e=".js">
+      <imp>util,lib/platform/index,stream,lib/utils,lib/helpers/readBlob</imp>
+      <fn n="formDataToStream" p="(form,headersHandler,options)" />
+      <cls n="FormDataPart">
+        <fn n="constructor" p="(name,value)" />
+        <fn n="encode" p="()" />
+        <fn n="escapeName" p="(name)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\fromDataURI.js" e=".js">
+      <imp>lib/core/AxiosError,lib/helpers/parseProtocol,lib/platform/index</imp>
+      <fn n="fromDataURI" p="(uri,asBlob,options)" />
+    </f>
+    <f p="lib\helpers\Http2Sessions.js" e=".js">
+      <imp>http2,util</imp>
+      <cls n="Http2Sessions">
+        <fn n="constructor" p="()" />
+        <fn n="getSession" p="(authority,options)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\HttpStatusCode.js" e=".js" />
+    <f p="lib\helpers\isAbsoluteURL.js" e=".js">
+      <fn n="isAbsoluteURL" p="(url)" />
+    </f>
+    <f p="lib\helpers\isAxiosError.js" e=".js">
+      <imp>lib/utils</imp>
+      <fn n="isAxiosError" p="(payload)" />
+    </f>
+    <f p="lib\helpers\isURLSameOrigin.js" e=".js">
+      <imp>lib/platform/index</imp>
+    </f>
+    <f p="lib\helpers\normalizeURLForProtocolCheck.js" e=".js">
+      <fn n="normalizeURLForProtocolCheck" p="(url)" />
+    </f>
+    <f p="lib\helpers\null.js" e=".js" />
+    <f p="lib\helpers\parseHeaders.js" e=".js">
+      <imp>lib/utils</imp>
+    </f>
+    <f p="lib\helpers\parseProtocol.js" e=".js">
+      <fn n="parseProtocol" p="(url)" />
+    </f>
+    <f p="lib\helpers\progressEventReducer.js" e=".js">
+      <imp>lib/helpers/speedometer,lib/utils,lib/helpers/throttle</imp>
+      <fn n="progressEventReducer" p="(listener,isDownloadStream,freq=3)" />
+      <fn n="progressEventDecorator" p="(total,throttled)" />
+      <fn n="asyncDecorator" p="(fn,scheduler=utils.asap)" />
+    </f>
+    <f p="lib\helpers\proxyFromEnv.js" e=".js">
+      <fn n="parseUrl" p="(urlString)" />
+      <fn n="readEnv" p="(name)" />
+      <fn n="getEnv" p="(key)" />
+      <fn n="shouldProxy" p="(hostname,port)" />
+      <fn n="getProxyForUrl" p="(url)" />
+    </f>
+    <f p="lib\helpers\readBlob.js" e=".js">
+      <fn n="readBlob" p="(blob)" />
+    </f>
+    <f p="lib\helpers\resolveConfig.js" e=".js">
+      <imp>lib/platform/index,lib/helpers/cookies,lib/core/AxiosError,lib/utils,lib/helpers/isURLSameOrigin,lib/core/buildFullPath,lib/core/mergeConfig,lib/core/AxiosHeaders,lib/core/setFormDataHeaders,lib/helpers/buildURL</imp>
+      <fn n="encodeUTF8" p="(str)" />
+      <fn n="readCookie" p="(name)" />
+      <fn n="resolveConfig" p="(config,readXsrfCookie=readCookie)" />
+    </f>
+    <f p="lib\helpers\sanitizeHeaderValue.js" e=".js">
+      <imp>lib/utils</imp>
+      <fn n="trimSPorHTAB" p="(str)" />
+      <fn n="sanitizeValue" p="(value,invalidChars)" />
+      <fn n="sanitizeHeaderValue" p="(value)" />
+      <fn n="sanitizeByteStringHeaderValue" p="(value)" />
+      <fn n="toByteStringHeaderObject" p="(headers)" />
+    </f>
+    <f p="lib\helpers\shouldBypassProxy.js" e=".js">
+      <imp>url,lib/helpers/proxyFromEnv</imp>
+      <fn n="trimTrailingDots" p="(value)" />
+      <fn n="isIPv4Loopback" p="(host)" />
+      <fn n="parseIPv4Octet" p="(text)" />
+      <fn n="normalizeIPAddress" p="(host)" />
+      <fn n="isIPv6ZeroGroup" p="(group)" />
+      <fn n="isIPv6Unspecified" p="(host)" />
+      <fn n="isIPv6Loopback" p="(host)" />
+      <fn n="isLoopback" p="(host)" />
+      <fn n="parseNoProxyEntry" p="(entry)" />
+      <fn n="unmapIPv4MappedIPv6" p="(host)" />
+      <fn n="ipv4ToBytes" p="(host)" />
+      <fn n="ipv6ToBytes" p="(host)" />
+      <fn n="ipToBytes" p="(host)" />
+      <fn n="normalizeNoProxyHost" p="(hostname)" />
+      <fn n="normalizeCidrBase" p="(input)" />
+      <fn n="parseCidrEntry" p="(entry)" />
+      <fn n="isInSubnet" p="(addressBytes,networkBytes,prefix)" />
+      <fn n="shouldBypassProxy" p="(location)" />
+    </f>
+    <f p="lib\helpers\speedometer.js" e=".js">
+      <fn n="speedometer" p="(samplesCount,min)" />
+    </f>
+    <f p="lib\helpers\spread.js" e=".js">
+      <fn n="spread" p="(callback)" />
+    </f>
+    <f p="lib\helpers\throttle.js" e=".js">
+      <fn n="throttle" p="(fn,freq)" />
+    </f>
+    <f p="lib\helpers\toFormData.js" e=".js">
+      <imp>lib/utils,lib/platform/node/classes/Buffer,lib/core/AxiosError,lib/platform/node/classes/FormData</imp>
+      <fn n="isVisitable" p="(thing)" />
+      <fn n="removeBrackets" p="(key)" />
+      <fn n="renderKey" p="(path,key,dots)" />
+      <fn n="isFlatArray" p="(arr)" />
+      <fn n="toFormData" p="(obj,formData,options)" />
+      <fn n="convertValue" p="(value)" />
+      <fn n="throwIfMaxDepthExceeded" p="(depth)" />
+      <fn n="stringifyWithDepthLimit" p="(value,depth)" />
+      <fn n="defaultVisitor" p="(value,key,path)" />
+      <fn n="build" p="(value,path,depth=0)" />
+    </f>
+    <f p="lib\helpers\toURLEncodedForm.js" e=".js">
+      <imp>lib/utils,lib/helpers/toFormData,lib/platform/index</imp>
+      <fn n="toURLEncodedForm" p="(data,options)" />
+    </f>
+    <f p="lib\helpers\trackStream.js" e=".js">
+      <fn n="streamChunk" p="(chunk,chunkSize)" />
+      <fn n="readBytes" p="(iterable,chunkSize)" />
+      <fn n="readStream" p="(stream)" />
+      <fn n="trackStream" p="(stream,chunkSize,onProgress,onFinish)" />
+      <fn n="pull" p="(controller)" />
+      <fn n="cancel" p="(reason)" />
+    </f>
+    <f p="lib\helpers\validator.js" e=".js">
+      <imp>lib/env/data,lib/core/AxiosError</imp>
+      <fn n="formatMessage" p="(opt,desc)" />
+      <fn n="assertOptions" p="(options,schema,allowUnknown)" />
+      <cls n="validators">
+        <fn n="transitional" p="(validator,version,message)" />
+        <fn n="spelling" p="(correctSpelling)" />
+      </cls>
+    </f>
+    <f p="lib\helpers\ZlibHeaderTransformStream.js" e=".js">
+      <imp>stream</imp>
+      <cls n="ZlibHeaderTransformStream">
+        <fn n="__transform" p="(chunk,encoding,callback)" />
+        <fn n="_transform" p="(chunk,encoding,callback)" />
+      </cls>
+    </f>
+    <f p="lib\platform\index.js" e=".js">
+      <imp>lib/platform/node/index,lib/platform/common/utils</imp>
+    </f>
+    <f p="lib\platform\browser\index.js" e=".js">
+      <imp>lib/platform/browser/classes/URLSearchParams,lib/platform/browser/classes/Blob,lib/platform/browser/classes/FormData</imp>
+    </f>
+    <f p="lib\platform\browser\classes\Blob.js" e=".js" />
+    <f p="lib\platform\browser\classes\FormData.js" e=".js" />
+    <f p="lib\platform\browser\classes\URLSearchParams.js" e=".js">
+      <imp>lib/helpers/AxiosURLSearchParams</imp>
+    </f>
+    <f p="lib\platform\common\utils.js" e=".js" />
+    <f p="lib\platform\node\index.js" e=".js">
+      <imp>crypto,lib/platform/node/classes/URLSearchParams,lib/platform/node/classes/FormData</imp>
+      <fn n="generateString" p="(size=16,alphabet=ALPHABET.ALPHA_DIGIT)" />
+    </f>
+    <f p="lib\platform\node\classes\Buffer.js" e=".js">
+      <fn n="isBufferAvailable" p="()" />
+      <fn n="from" p="(value)" />
+    </f>
+    <f p="lib\platform\node\classes\FormData.js" e=".js">
+      <imp>form-data</imp>
+    </f>
+    <f p="lib\platform\node\classes\URLSearchParams.js" e=".js">
+      <imp>url</imp>
+    </f>
+    <f p="sandbox\client.js" e=".js">
+      <imp>index</imp>
+      <fn n="handleSuccess" p="(data)" />
+      <fn n="handleFailure" p="(data)" />
+    </f>
+    <f p="sandbox\server.js" e=".js">
+      <imp>fs,path,http</imp>
+      <fn n="pipeFileToResponse" p="(res,file,type)" />
+      <fn n="handleApiRequest" p="(req,res)" />
+      <fn n="requestHandler" p="(req,res)" />
+    </f>
+  </files>
+</repo>
